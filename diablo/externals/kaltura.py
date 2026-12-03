@@ -534,11 +534,9 @@ class Kaltura:
                 time_hours=end_time.hour,
                 time_minutes=end_time.minute,
             )
-            until = datetime.combine(
-                recording_end_date,
-                time(end_time.hour, end_time.minute),
-                tzinfo=default_timezone(),
-            )
+            # End of the last meeting day. Individual occurrences are still governed by start date, duration and byDay. Use
+            # localize(); passing a pytz zone as tzinfo= yields LMT (-07:53), which can put 'until' before the final event's end.
+            until = default_timezone().localize(datetime.combine(recording_end_date, time(23, 59)))
 
             app.logger.info(
                 f"""{recurring_event.summary} meets between {start_time.strftime('%H:%M')} and {end_time.strftime('%H:%M')}, on {days}.""",
