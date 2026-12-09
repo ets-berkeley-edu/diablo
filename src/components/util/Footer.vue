@@ -7,7 +7,14 @@
     <v-container fluid class="pa-0 pa-md-1">
       <v-row no-gutters>
         <v-col cols="12" sm="6">
-          <ContactUsPrompt href-mailto-class="on-secondary" email-id-suffix="footer" />
+          <ContactUsPrompt href-mailto-class="on-secondary text-decoration-underline" email-id-suffix="footer" />
+          <span aria-hidden="true" class="mx-2">|</span>
+          <a
+            id="footer-accessibility-link"
+            class="on-secondary text-decoration-underline"
+            href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue"
+            target="_blank"
+          >Accessibility<span class="sr-only">&nbsp;(opens in new tab)</span></a>
         </v-col>
         <v-col class="d-flex justify-end" cols="12" sm="6">
           <span v-if="config.isVueAppDebugMode && get(screenReaderAlert, 'message', '').length">
